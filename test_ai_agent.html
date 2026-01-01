@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Agent Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 8px; }
+        .result { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 4px; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>🤖 AI Agent Function Test</h1>
+    
+    <div class="test-section">
+        <h3>🎨 Visual AI Character Generation</h3>
+        <button onclick="testCharacterGeneration()">Test Character Generation</button>
+        <div id="character-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>🎮 Interactive Prompt</h3>
+        <button onclick="testInteractivePrompt()">Test Interactive Prompt</button>
+        <div id="prompt-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>🎯 Drag & Drop Game</h3>
+        <button onclick="testDragDropGame()">Test Drag Drop Game</button>
+        <div id="game-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>🎤 Voice Interaction</h3>
+        <button onclick="testVoiceInteraction()">Test Voice Interaction</button>
+        <div id="voice-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>📊 Progress Tracking</h3>
+        <button onclick="testProgressTracking()">Test Progress Save</button>
+        <button onclick="testProgressRetrieval()">Test Progress Retrieval</button>
+        <div id="progress-result" class="result"></div>
+    </div>
+
+    <script>
+        async function testCharacterGeneration() {
+            try {
+                const response = await fetch('http://localhost:5000/api/visual/character/lkg/alphabet');
+                const data = await response.json();
+                document.getElementById('character-result').innerHTML = 
+                    `✅ Character: ${data.character}<br>
+                     🎨 Style: ${data.style}<br>
+                     🌈 Color: ${data.primary_color}<br>
+                     ✨ Animation: ${data.animation}<br>
+                     🎯 Elements: ${data.interactive_elements.join(', ')}`;
+            } catch (error) {
+                document.getElementById('character-result').innerHTML = `❌ Error: ${error.message}`;
+            }
+        }
+
+        async function testInteractivePrompt() {
+            try {
+                const response = await fetch('http://localhost:5000/api/visual/interactive-prompt', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ content: 'Apple', grade: 'lkg' })
+                });
+                const data = await response.json();
+                document.getElementById('prompt-result').innerHTML = 
+                    `✅ Text: ${data.text}<br>
+                     🎬 Animation: ${data.animation}<br>
+                     🔊 Sound: ${data.sound}<br>
+                     👆 Cue: ${data.visual_cue}`;
+            } catch (error) {
+                document.getElementById('prompt-result').innerHTML = `❌ Error: ${error.message}`;
+            }
+        }
+
+        async function testDragDropGame() {
+            try {
+                const response = await fetch('http://localhost:5000/api/visual/drag-drop-game', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ items: ['A', 'B', 'C'], grade: 'lkg' })
+                });
+                const data = await response.json();
+                document.getElementById('game-result').innerHTML = 
+                    `✅ Type: ${data.type}<br>
+                     🎯 Items: ${data.items.length}<br>
+                     📍 Zones: ${data.zones.length}<br>
+                     🎉 Animation: ${data.success_animation}`;
+            } catch (error) {
+                document.getElementById('game-result').innerHTML = `❌ Error: ${error.message}`;
+            }
+        }
+
+        async function testVoiceInteraction() {
+            try {
+                const response = await fetch('http://localhost:5000/api/voice/interaction', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ content: 'Apple', grade: 'lkg', topic: 'alphabet' })
+                });
+                const data = await response.json();
+                document.getElementById('voice-result').innerHTML = 
+                    `✅ Prompt: ${data.prompt}<br>
+                     🎯 Expected: ${data.expected_response}<br>
+                     💡 Hints: ${data.hints.join(', ')}<br>
+                     🎉 Encouragement: ${data.encouragement[0]}`;
+            } catch (error) {
+                document.getElementById('voice-result').innerHTML = `❌ Error: ${error.message}`;
+            }
+        }
+
+        async function testProgressTracking() {
+            try {
+                const response = await fetch('http://localhost:5000/api/progress', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        accuracy: 0.9,
+                        time: 25,
+                        category: 'alphabet',
+                        activity: 'ai_test',
+                        grade: 'lkg',
+                        topic: 'alphabet',
+                        user_id: 1
+                    })
+                });
+                const data = await response.json();
+                document.getElementById('progress-result').innerHTML = `✅ Progress saved: ${data.status}`;
+            } catch (error) {
+                document.getElementById('progress-result').innerHTML = `❌ Error: ${error.message}`;
+            }
+        }
+
+        async function testProgressRetrieval() {
+            try {
+                const response = await fetch('http://localhost:5000/api/progress');
+                const data = await response.json();
+                document.getElementById('progress-result').innerHTML = 
+                    `✅ Entries: ${data.entries.length}<br>
+                     📊 Activities: ${data.metrics?.total_activities || 0}<br>
+                     🎯 Accuracy: ${data.metrics?.average_accuracy || 0}%<br>
+                     ⭐ Stars: ${data.metrics?.stars_earned || 0}`;
+            } catch (error) {
+                document.getElementById('progress-result').innerHTML = `❌ Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>
